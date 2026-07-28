@@ -1,0 +1,22 @@
+# Stage 1: Build
+FROM golang:1.22-alpine AS builder
+
+WORKDIR /build
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -o /build/banner-client ./cmd/client
+
+# Stage 2: Runtime
+FROM alpine:3.20
+
+RUN adduser -D -u 1000 banner
+USER banner
+
+COPY --from=builder /build/banner-client /app/banner-client
+
+WORKDIR /app/data
+
+ENTRYPOINT ["/app/banner-client"]

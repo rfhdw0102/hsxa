@@ -1,0 +1,29 @@
+# Stage 1: Build
+FROM golang:1.22-alpine AS builder
+
+WORKDIR /build
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -o /build/server ./cmd/server
+
+# Stage 2: Runtime
+FROM alpine:3.20
+
+RUN adduser -D -u 1000 banner
+USER banner
+
+COPY --from=builder /build/server /app/server
+COPY --from=builder /build/rules /app/rules
+
+EXPOSE 8080
+
+ENV RULES_PATH=/app/rules/fingerprints.yaml
+ENV LISTEN_ADDR=:8080
+
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD wget -qO- http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["/app/server"]

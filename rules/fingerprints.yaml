@@ -1,0 +1,138 @@
+protocols:
+  ssh:
+    - keywords: ["SSH-2.0-OpenSSH"]
+      regex: 'SSH-2.0-OpenSSH_(?P<version>[\d.]+p\d+)(?:\s+(?P<os>\S+))?'
+      product: "OpenSSH"
+      os_hint: "${os}"
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["SSH-2.0-dropbear"]
+      regex: 'SSH-2.0-dropbear_(?P<version>[\d.]+)'
+      product: "Dropbear"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["SSH-2.0-"]
+      regex: 'SSH-2.0-(?P<product>\S+?)_?(?P<version>[\S]+)?'
+      product: "${product}"
+      os_hint: ""
+      confidence_base: 0.7
+      priority: 5
+
+  http:
+    - keywords: ["Server: nginx"]
+      regex: 'Server:\s*nginx/(?P<version>[\d.]+)'
+      product: "nginx"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["Server: Apache"]
+      regex: 'Server:\s*Apache/(?P<version>[\d.]+)'
+      product: "Apache"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["Server: CouchDB"]
+      regex: 'Server:\s*CouchDB/(?P<version>[\d.]+)'
+      product: "Apache CouchDB"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["Server: Jetty"]
+      regex: 'Server:\s*Jetty\((?P<version>[\d.v_]+)\)'
+      product: "Jetty"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["Server: Apache"]
+      regex: 'Server:\s*Apache\s*$'
+      product: "Apache"
+      os_hint: ""
+      confidence_base: 0.7
+      priority: 6
+    - keywords: ["Server:"]
+      regex: 'Server:\s*(?P<product>\S+?)/?(?P<version>[\d.]+)?'
+      product: "${product}"
+      os_hint: ""
+      confidence_base: 0.6
+      priority: 3
+
+  http-alt:
+    - keywords: ["HTTP/"]
+      regex: '^HTTP/(?P<version>[\d.]+)'
+      product: "HTTP"
+      os_hint: ""
+      confidence_base: 0.6
+      priority: 4
+
+  mysql:
+    - keywords: ["mysql_native_password"]
+      regex: '(?P<version>\d+\.\d+\.\d+)'
+      product: "MySQL"
+      os_hint: ""
+      confidence_base: 0.85
+      priority: 10
+    - keywords: ["caching_sha2_password"]
+      regex: '(?P<version>\d+\.\d+\.\d+)'
+      product: "MySQL"
+      os_hint: ""
+      confidence_base: 0.85
+      priority: 10
+    - keywords: ["MySQL"]
+      regex: '(?P<version>\d+\.\d+\.\d+)'
+      product: "MySQL"
+      os_hint: ""
+      confidence_base: 0.7
+      priority: 6
+
+  redis:
+    - keywords: ["redis_version"]
+      regex: 'redis_version:(?P<version>[\d.]+)'
+      product: "Redis"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["-NOAUTH"]
+      regex: 'redis_version'
+      product: "Redis"
+      os_hint: ""
+      confidence_base: 0.6
+      priority: 5
+    - keywords: ["-NOAUTH"]
+      regex: 'redis'
+      product: "Redis"
+      os_hint: ""
+      confidence_base: 0.5
+      priority: 4
+
+  ftp:
+    - keywords: ["vsFTPd"]
+      regex: 'vsFTPd\s+(?P<version>[\d.]+)'
+      product: "vsFTPd"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["ProFTPD"]
+      regex: 'ProFTPD\s+(?P<version>[\d.a-z]+)'
+      product: "ProFTPD"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["Pure-FTPd"]
+      regex: 'Pure-FTPd\s*\[?\]?\s*(?P<version>[\S]+)?'
+      product: "Pure-FTPd"
+      os_hint: ""
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["Microsoft FTP"]
+      regex: 'Microsoft FTP Service\s*\([Vv]ersion\s*(?P<version>[\d.]+)\)'
+      product: "Microsoft FTP"
+      os_hint: "Windows"
+      confidence_base: 0.9
+      priority: 10
+    - keywords: ["220", "FTP"]
+      regex: '^220[ -].*FTP'
+      product: ""
+      os_hint: ""
+      confidence_base: 0.4
+      priority: 2
